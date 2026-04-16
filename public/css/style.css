@@ -1,0 +1,238 @@
+/* Reset et base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* En-tête et pied de page */
+header {
+  background: linear-gradient(135deg, #7fdff9, #87bef5);
+  color: white;
+  padding: 1.5rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+header nav a {
+  color: #ecf0f1;
+  text-decoration: none;
+  margin: 0 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
+  border-radius: 30px;
+}
+
+header nav a:hover {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  transform: translateY(-2px);
+}
+
+footer {
+  background: #81c5f6;
+  color: #bdc3c7;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+/* Contenu principal */
+main {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 2rem;
+  flex: 1;
+}
+
+/* Titres */
+h1 {
+  color: #2c3e50;
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  border-left: 5px solid #3498db;
+  padding-left: 1rem;
+}
+
+/* Messages d'erreur */
+.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  border-left: 5px solid #f5c6cb;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+
+/* Formulaire d'ajout */
+.form-add {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+}
+
+.form-add input {
+  flex: 1;
+  min-width: 180px;
+  padding: 0.8rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s;
+}
+
+.form-add input:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52,152,219,0.2);
+}
+
+.form-add button {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.form-add button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(46,204,113,0.3);
+}
+
+/* Liste des utilisateurs */
+.user-list {
+  list-style: none;
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.user-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s;
+}
+
+.user-list li:hover {
+  background: #f9f9f9;
+}
+
+.user-list li:last-child {
+  border-bottom: none;
+}
+
+/* Formulaires inline (édition et suppression) */
+.form-inline {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.form-inline input {
+  padding: 0.5rem 0.8rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  width: 130px;
+  transition: all 0.2s;
+}
+
+.form-inline input:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+.form-inline button {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.form-inline button:hover {
+  background: #2980b9;
+}
+
+/* Bouton de suppression spécifique */
+.form-inline:last-child button {
+  background: #e74c3c;
+}
+
+.form-inline:last-child button:hover {
+  background: #c0392b;
+}
+
+/* Aucun utilisateur */
+p:not(.error) {
+  background: white;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 15px;
+  color: #7f8c8d;
+  font-style: italic;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  main {
+    padding: 0 1rem;
+  }
+
+  .form-add {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-add button {
+    width: 100%;
+  }
+
+  .user-list li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-inline {
+    justify-content: space-between;
+  }
+
+  .form-inline input {
+    flex: 1;
+    width: auto;
+  }
+}
